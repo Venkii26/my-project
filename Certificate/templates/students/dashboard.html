@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard - CertChain{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Header -->
+    <div class="mb-8 md:flex md:items-center md:justify-between">
+        <div class="flex-1 min-w-0">
+            <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:text-3xl sm:truncate">
+                Hello, {{ student.full_name }}
+            </h2>
+            <p class="mt-1 text-sm text-gray-500">
+                Register Number: {{ student.register_number|default:"N/A" }} | Department: {{ student.department|default:"General" }}
+            </p>
+        </div>
+        <div class="mt-4 flex md:mt-0 md:ml-4">
+            <span class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-600">
+                {{ student.institution.name }}
+            </span>
+        </div>
+    </div>
+
+    <!-- Certificates Grid -->
+    <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Your Certificates</h3>
+    
+    {% if certificates %}
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {% for cert in certificates %}
+        <div class="bg-white overflow-hidden shadow rounded-lg divide-y divide-gray-200 border border-gray-100 hover:shadow-lg transition-shadow">
+            <div class="px-4 py-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {% if cert.is_revoked %}bg-red-100 text-red-800{% else %}bg-green-100 text-green-800{% endif %}">
+                        {% if cert.is_revoked %}Revoked{% else %}Valid{% endif %}
+                    </span>
+                    <span class="text-xs text-gray-500">{{ cert.issued_at|date:"M d, Y" }}</span>
+                </div>
+                <h4 class="text-lg font-medium text-gray-900 truncate" title="{{ cert.certificate_id }}">
+                    Certificate ID
+                </h4>
+                <p class="text-xs text-gray-500 font-mono mt-1 truncate">
+                    {{ cert.certificate_id }}
+                </p>
+                
+                <div class="mt-4">
+                    <p class="text-sm text-gray-600">
+                        Blockchain TX:
+                    </p>
+                    <a href="https://etherscan.io/tx/{{ cert.blockchain_tx }}" target="_blank" class="text-xs text-brand-600 hover:text-brand-500 truncate block font-mono">
+                        {{ cert.blockchain_tx|default:"Pending..." }}
+                    </a>
+                </div>
+            </div>
+            <div class="px-4 py-4 sm:px-6 bg-gray-50 flex justify-between items-center">
+                <a href="{{ cert.certificate_file.url }}" target="_blank" class="text-sm font-medium text-brand-600 hover:text-brand-500 flex items-center">
+                    <svg class="mr-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Download
+                </a>
+                <a href="{% url 'verify_certificate' cert.certificate_id %}" class="text-sm font-medium text-gray-600 hover:text-gray-500 flex items-center">
+                    Verify
+                    <svg class="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-12 bg-white rounded-lg border-2 border-dashed border-gray-300">
+        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+        <h3 class="mt-2 text-sm font-medium text-gray-900">No certificates found</h3>
+        <p class="mt-1 text-sm text-gray-500">You haven't received any certificates yet.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

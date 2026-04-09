@@ -1,0 +1,5 @@
+import os
+
+RPC_URL = os.getenv('GANACHE_RPC_URL', 'http://127.0.0.1:7545')
+CHAIN_ID = int(os.getenv('GANACHE_CHAIN_ID', 1337))
+CONTRACT_ADDRESS = '0xDfCf9560bB277b0b788e97148E852cDfE887cD36'

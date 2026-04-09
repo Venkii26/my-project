@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+
+{% block title %}Verification Result - CertChain{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    {% if error %}
+        <!-- Error State -->
+        <div class="bg-white rounded-2xl shadow-xl border border-red-100 overflow-hidden text-center p-12">
+            <div class="mx-auto flex items-center justify-center h-24 w-24 rounded-full bg-red-100 mb-6">
+                <svg class="h-12 w-12 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            </div>
+            <h2 class="text-3xl font-extrabold text-gray-900 mb-2">Verification Failed</h2>
+            <p class="text-lg text-gray-500 mb-8 max-w-lg mx-auto">{{ error }}</p>
+            <a href="{% url 'index' %}" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-red-700 bg-red-100 hover:bg-red-200">
+                Try Another Certificate
+            </a>
+        </div>
+
+    {% elif revoked %}
+        <!-- Revoked State -->
+        <div class="bg-white rounded-2xl shadow-xl border border-red-100 overflow-hidden">
+            <div class="bg-red-600 px-6 py-4 text-center">
+                <p class="text-white font-bold text-lg uppercase tracking-wider flex items-center justify-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Certificate Revoked
+                </p>
+            </div>
+            <div class="p-8 md:p-12 text-center">
+                <p class="text-gray-600 text-lg mb-8">
+                    This certificate was issued but has been officially <strong>revoked</strong> by the institution. It is no longer valid.
+                </p>
+                <div class="bg-gray-50 rounded-lg p-6 max-w-2xl mx-auto text-left">
+                    <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+                        <div>
+                            <dt class="text-sm font-medium text-gray-500">Student Name</dt>
+                            <dd class="mt-1 text-lg font-semibold text-gray-900">{{ certificate.student.full_name }}</dd>
+                        </div>
+                        <div>
+                            <dt class="text-sm font-medium text-gray-500">Institution</dt>
+                            <dd class="mt-1 text-lg font-semibold text-gray-900">{{ certificate.institution.name }}</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+    {% elif valid %}
+        <!-- Valid State -->
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden relative">
+            <!-- Decorative background pattern -->
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-brand-400 to-brand-600"></div>
+            
+            <div class="p-8 md:p-12">
+                <div class="text-center mb-10">
+                    <div class="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-green-100 mb-6">
+                        <svg class="h-10 w-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-gray-900">Certificate Verified</h2>
+                    <p class="mt-2 text-lg text-green-600 font-medium">Authentic and Secured on Ethereum Blockchain</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                    <!-- Student Info -->
+                    <div class="bg-gray-50 rounded-xl p-6 border border-gray-100">
+                        <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Recipient</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-sm text-gray-500">Full Name</p>
+                                <p class="text-xl font-bold text-gray-900">{{ certificate.student.full_name }}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Email Address</p>
+                                <p class="text-base text-gray-900">{{ certificate.student.email }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Institution Info -->
+                    <div class="bg-gray-50 rounded-xl p-6 border border-gray-100">
+                        <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Issuer</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-sm text-gray-500">Institution</p>
+                                <p class="text-xl font-bold text-gray-900">{{ certificate.institution.name }}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Wallet Address</p>
+                                <p class="text-xs font-mono text-gray-600 break-all bg-gray-200 px-2 py-1 rounded">{{ certificate.institution.wallet_address }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blockchain Proof -->
+                <div class="border-t border-gray-200 pt-8">
+                    <h3 class="text-center text-sm font-bold text-gray-400 uppercase tracking-wider mb-8">Blockchain Proof of Existence</h3>
+                    
+                    <div class="flex flex-col md:flex-row items-center justify-between bg-gray-900 rounded-xl p-6 text-white shadow-lg">
+                        <div class="mb-6 md:mb-0 md:mr-6 flex-1 w-full overflow-hidden">
+                            <div class="space-y-3">
+                                <div>
+                                    <p class="text-xs text-gray-400 uppercase">Transaction Hash</p>
+                                    <p class="font-mono text-sm break-all text-brand-300">{{ certificate.blockchain_tx }}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-400 uppercase">Certificate Hash (Keccak-256)</p>
+                                    <p class="font-mono text-sm break-all text-brand-300">{{ certificate.certificate_hash }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- QR Code Section -->
+                        <div class="flex flex-col items-center bg-white p-3 rounded-lg">
+                             <img src="data:image/png;base64,{{ qr_code }}" alt="Verification QR Code" class="w-32 h-32">
+                             <span class="mt-2 text-xs font-bold text-gray-900 uppercase tracking-wide">Scan to Verify</span>
+                        </div>
+                    </div>
+                </div>
+
+                        <div class="flex flex-col sm:flex-row justify-between py-3 border-b border-gray-100">
+                            <span class="text-sm text-gray-500 font-medium">Certificate ID</span>
+                            <span class="text-sm font-mono text-gray-900">{{ certificate.certificate_id }}</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between py-3 border-b border-gray-100">
+                            <span class="text-sm text-gray-500 font-medium">Document Hash (SHA-256)</span>
+                            <span class="text-xs font-mono text-gray-600 break-all sm:max-w-md text-right">{{ certificate.certificate_hash }}</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between py-3 border-b border-gray-100">
+                            <span class="text-sm text-gray-500 font-medium">Transaction Hash</span>
+                            <a href="#" class="text-xs font-mono text-brand-600 break-all sm:max-w-md text-right hover:underline hover:text-brand-800">{{ certificate.blockchain_tx }}</a>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between py-3">
+                            <span class="text-sm text-gray-500 font-medium">Timestamp</span>
+                            <span class="text-sm text-gray-900">{{ certificate.issued_at }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 flex justify-center space-x-4">
+                    <a href="{{ certificate.certificate_file.url }}" target="_blank" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg shadow-sm text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all transform hover:-translate-y-0.5">
+                        <svg class="-ml-1 mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        Download Original
+                    </a>
+                    <a href="{% url 'index' %}" class="inline-flex items-center px-6 py-3 border border-gray-300 shadow-sm text-base font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-colors">
+                        Verify Another
+                    </a>
+                </div>
+            </div>
+        </div>
+    
+    {% else %}
+        <!-- Invalid State -->
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden text-center p-12">
+             <div class="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-gray-100 mb-6">
+                <svg class="h-10 w-10 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h2 class="text-3xl font-extrabold text-gray-900 mb-2">Invalid Certificate</h2>
+            <p class="text-lg text-gray-500 mb-8 max-w-lg mx-auto">The certificate data does not match any record on the blockchain.</p>
+            <a href="{% url 'index' %}" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-brand-600 hover:bg-brand-700">
+                Verify Another
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

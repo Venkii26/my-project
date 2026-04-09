@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Access Restricted - CertChain{% endblock %}
+
+{% block content %}
+<div class="min-h-[calc(100vh-200px)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full text-center space-y-8">
+        <div class="mx-auto h-24 w-24 flex items-center justify-center rounded-full bg-orange-100">
+            <svg class="h-12 w-12 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+        </div>
+        
+        <div>
+            <h2 class="mt-2 text-3xl font-extrabold text-gray-900">
+                Institution Required
+            </h2>
+            <p class="mt-4 text-lg text-gray-500">
+                Your account is not currently linked to a verified educational institution.
+            </p>
+            <p class="mt-2 text-sm text-gray-400">
+                Access to the issuance dashboard is restricted to authorized institution administrators.
+            </p>
+        </div>
+
+        <div class="mt-8 space-y-4">
+            <div class="bg-gray-50 rounded-lg p-4 text-sm text-left border border-gray-200">
+                <h4 class="font-medium text-gray-900 mb-2">Next Steps:</h4>
+                <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                    <li>Contact the CertChain platform administrator.</li>
+                    <li>Request an institution verification invite.</li>
+                    <li>If you believe this is an error, please log out and try again.</li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <a href="{% url 'index' %}" class="w-full inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-brand-700 bg-brand-100 hover:bg-brand-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-colors">
+                    Return Home
+                </a>
+                <a href="{% url 'logout' %}" class="w-full inline-flex justify-center items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-colors">
+                    Sign Out
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

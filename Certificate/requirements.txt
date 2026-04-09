@@ -1,0 +1,8 @@
+Django>=4.2
+djangorestframework
+web3
+py-solc-x
+python-dotenv
+Pillow
+qrcode[pil]
+
